@@ -21,10 +21,7 @@ defmodule ExampleWeb.LiveSimpleCounterTest do
   end
 
   defp click_client(page, index, times) do
-    for n <- 1..times//1 do
-      Locator.click!(Locator.nth(client_buttons(page), index))
-      n
-    end
+    for _ <- 1..times//1, do: Locator.click!(Locator.nth(client_buttons(page), index))
   end
 
   test "page mounts and shows heading", %{page: page} do
